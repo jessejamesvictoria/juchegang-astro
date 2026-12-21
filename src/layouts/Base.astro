@@ -27,11 +27,15 @@ const ogImageUrl = `${siteUrl}${ogImage}`
 <!DOCTYPE html>
 <html lang={lang}>
 <head>
+  {/* charset must sit within the first 1024 bytes of the document. Behind the
+      analytics scripts it fell outside that window, so any server that omits
+      the charset header rendered the Korean text as mojibake. */}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <GoogleAnalytics />
   <Analytics />
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0d1b2a" />
   <meta name="author" content="JucheGang / JPanda Network" />
