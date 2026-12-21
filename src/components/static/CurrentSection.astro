@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { unityThesis, yiSunSin, currentPanels, currentResources } from '../../data/current'
 import SectionEyebrow from './SectionEyebrow.astro'
 import CurrentPanel from './CurrentPanel.astro'
@@ -48,9 +49,10 @@ import CurrentPanel from './CurrentPanel.astro'
           <div class="lg:col-span-4 relative min-h-[280px] halftone-img border-b lg:border-b-0 lg:border-r border-[var(--rule)] reveal">
             <span class="crosshair-mark tl" aria-hidden="true">+</span>
             <span class="crosshair-mark br" aria-hidden="true">+</span>
-            <img
+            <Img
               src={yiSunSin.image}
               alt={yiSunSin.imageAlt}
+              sizes="(min-width: 1024px) 32vw, 100vw"
               width="600"
               height="750"
               loading="lazy"
@@ -83,9 +85,10 @@ import CurrentPanel from './CurrentPanel.astro'
 
           <div class="lg:col-span-4 grid grid-rows-2 reveal reveal-delay-2">
             <figure class="relative halftone-img min-h-[200px] border-b border-[var(--rule)]">
-              <img
+              <Img
                 src={yiSunSin.turtleImage}
                 alt={yiSunSin.turtleAlt}
+                sizes="(min-width: 1024px) 32vw, 100vw"
                 width="500"
                 height="400"
                 loading="lazy"
@@ -97,9 +100,10 @@ import CurrentPanel from './CurrentPanel.astro'
               </figcaption>
             </figure>
             <figure class="relative halftone-img min-h-[200px]">
-              <img
+              <Img
                 src={yiSunSin.manuscript}
                 alt={yiSunSin.manuscriptAlt}
+                sizes="(min-width: 1024px) 32vw, 100vw"
                 width="500"
                 height="400"
                 loading="lazy"

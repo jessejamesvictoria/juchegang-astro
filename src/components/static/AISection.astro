@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { developments } from '../../data/network'
 import SectionEyebrow from './SectionEyebrow.astro'
 
@@ -38,9 +39,10 @@ const properties = [
       <div class="lg:col-span-5 relative min-h-[340px] halftone-img border-b lg:border-b-0 lg:border-r border-[var(--rule)] reveal reveal-delay-1">
         <span class="crosshair-mark tl" aria-hidden="true">+</span>
         <span class="crosshair-mark br" aria-hidden="true">+</span>
-        <img
+        <Img
           src="/images/FS-7917_23.JPG"
           alt="Strategic intelligence field documentation"
+          sizes="(min-width: 1024px) 40vw, 100vw"
           width="600"
           height="600"
           loading="lazy"

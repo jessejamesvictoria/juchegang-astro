@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import ScrollSpy from '../islands/ScrollSpy'
 import { navItems } from '../../data/navigation'
 
@@ -12,9 +13,10 @@ const getHref = (href: string) =>
   <div class="container-app">
     <div class="flex items-center justify-between min-h-[var(--nav-h)] gap-6">
       <a href="/" class="brand-lockup" aria-label="주체강 home">
-        <img
+        <Img
           src="/brand/rose-mark.png"
           alt=""
+          sizes="34px"
           width="34"
           height="34"
           aria-hidden="true"

@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { kimYoJongPortrait } from '../../data/honor'
 ---
 
@@ -11,9 +12,10 @@ import { kimYoJongPortrait } from '../../data/honor'
     <div class="honor-portrait shrink-0 mx-auto sm:mx-0">
       <div class="honor-portrait-ring" aria-hidden="true"></div>
       <figure class="honor-portrait-frame halftone-img relative">
-        <img
+        <Img
           src={kimYoJongPortrait.src}
           alt={kimYoJongPortrait.alt}
+          sizes="104px"
           width="120"
           height="120"
           loading="lazy"
