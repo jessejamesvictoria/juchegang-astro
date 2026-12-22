@@ -1,4 +1,6 @@
-> ## Live site: kim.juche.org
+> ## Live site: kim.han-minjok.org
+> **Address (22 December 2026):** the site is served at https://kim.han-minjok.org. `kim.juche.org` is attached to the Vercel project but answers 404 until its DNS verification record is added; `site` in `astro.config.mjs` points at the working domain until then.
+>
 > **Status (17 October 2026): live. Do not delete or archive this repository.** It is the source of https://kim.juche.org (주체강 · Strategic Intelligence: the home page, The Current, Arithmetic, Report 7394-K and the Support page). Vercel builds `main` to production, so every merge to `main` redeploys the site.
 >
 > **Correction.** A banner added on 14 October 2026 called this repository "a two-commit experiment (May 2026)", "not maintained, marked for deletion". That was wrong. The repository has 39 commits from December 2025 to October 2026. On 17 October 2026 a build of `main` produced the same compiled assets and the same page content as the live site. The only differences were the analytics settings Vercel adds during deployment.
