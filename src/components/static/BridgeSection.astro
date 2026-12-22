@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import SectionEyebrow from './SectionEyebrow.astro'
 ---
 
@@ -24,9 +25,10 @@ import SectionEyebrow from './SectionEyebrow.astro'
       <!-- Center: Primary portrait, bust as unifying pillar -->
       <div class="lg:col-span-5 relative min-h-[380px] border-b lg:border-b-0 lg:border-r border-[var(--rule)] reveal reveal-delay-1 overflow-hidden">
         <figure class="absolute inset-0">
-          <img
+          <Img
             src="/images/admiral/yi-sun-sin-bust.jpg"
             alt="Bronze bust of Admiral Yi Sun-sin, uniting pillar claimed by both sides of the peninsula"
+            sizes="(min-width: 1024px) 40vw, 100vw"
             width="1200"
             height="1400"
             loading="lazy"
@@ -84,9 +86,10 @@ import SectionEyebrow from './SectionEyebrow.astro'
     <div class="grid md:grid-cols-2 border-x border-t border-[var(--rule)]">
       <div class="cell flex flex-col sm:flex-row gap-5 items-center border-b md:border-b-0 md:border-r border-[var(--rule)]">
         <div class="shrink-0 w-full sm:w-40">
-          <img 
+          <Img 
             src="/images/admiral/kintsugi-unity.jpg" 
             alt="Kintsugi bowl, the mended vessel, metaphor for a peninsula repaired yet stronger in its seams"
+            sizes="(min-width: 768px) 160px, 80vw"
             width="640" 
             height="480"
             loading="lazy"
@@ -102,9 +105,10 @@ import SectionEyebrow from './SectionEyebrow.astro'
 
       <div class="cell flex flex-col sm:flex-row gap-5 items-center">
         <div class="shrink-0 w-full sm:w-40">
-          <img 
+          <Img 
             src="/images/admiral/johnson-street-bridge.jpg" 
             alt="Johnson Street Bridge, Victoria BC, the Canadian anchor of the Pacific corridor"
+            sizes="(min-width: 768px) 160px, 80vw"
             width="640" 
             height="360"
             loading="lazy"

@@ -46,9 +46,13 @@ Historical anchor: Caesar crossed the Rubicon in 49 BC. A decisive, irreversible
 | `/brand/icon-192.png` | PWA / Apple touch icon |
 | `/brand/icon-512.png` | PWA splash |
 | `/brand/og-image.jpg` | Open Graph / Twitter card (1200x630) |
-| `/brand/brand-kit-board.jpg` | Identity guidelines board |
+| `src/assets/brand/brand-kit-board.jpg` | Identity guidelines board (pages show a resized copy) |
 
 ## Heritage imagery
+Photographs shown on pages live in `src/assets/images/`, not `public/images/`, so the
+build can resize them. Components and data files still name them by the paths below,
+through `src/components/static/Img.astro`.
+
 | File | Usage |
 |------|-------|
 | `/images/epicpeaktu01.jpg` | Hero |

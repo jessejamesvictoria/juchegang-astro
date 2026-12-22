@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { stats } from '../../data/network'
 import SectionEyebrow from './SectionEyebrow.astro'
 ---
@@ -32,9 +33,10 @@ import SectionEyebrow from './SectionEyebrow.astro'
       </div>
 
       <div class="lg:col-span-5 hero-figure reveal reveal-delay-1">
-        <img
+        <Img
           src="/images/mtpaektu.jpg"
           alt="Mount Paektu crater lake, sacred peak of the Korean peninsula"
+          sizes="(min-width: 1024px) 40vw, 100vw"
           width="800"
           height="600"
           loading="eager"

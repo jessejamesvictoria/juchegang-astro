@@ -1,0 +1,56 @@
+---
+/**
+ * <img> for a raster image in src/assets, served as WebP at the width it is
+ * drawn. Use it for every photograph on the site.
+ *
+ * Why: a file in public/ is sent exactly as it sits on disk. The homepage was
+ * 9 MB because of that: a 2.5 MB bust drawn 505px wide, a 635 KB portrait drawn
+ * 34px wide in every footer. Astro only resizes images it can import, so the
+ * photographs live in src/assets and this component looks them up by the same
+ * path the data files have always used ("/images/mtpaektu.jpg").
+ *
+ * It emits a plain <img>, not <picture>, and passes width, height, class and
+ * style through untouched, so the layout CSS that targets `img` keeps working.
+ *
+ * `sizes` is required: it tells the browser how wide the image will be drawn,
+ * which is what lets it pick a small file. Measure it, do not guess.
+ */
+import { getImage } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'sizes'> & {
+  /** Path under src/assets, written as a site path: "/images/admiral/yi-sun-sin-bust.jpg" */
+  src: string
+  alt: string
+  /** e.g. "(min-width: 1024px) 40vw, 100vw", or "34px" for a fixed-size image */
+  sizes: string
+}
+
+// Loaded on demand, so a page only reads the images it uses.
+const sources = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/{images,gallery,brand}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}',
+)
+
+const { src, sizes, ...attrs } = Astro.props
+const load = sources[`/src/assets${decodeURI(src)}`]
+if (!load) {
+  // Fail the build. A typo here would otherwise ship as a broken image.
+  throw new Error(`Img: "${src}" is not in src/assets. Photographs belong there, not in public/.`)
+}
+const original = (await load()).default
+
+const LADDER = [64, 96, 128, 192, 256, 384, 512, 640, 768, 960, 1280, 1600]
+const widths = LADDER.filter((w) => w <= original.width)
+const cap = Math.min(original.width, LADDER[LADDER.length - 1])
+if (widths[widths.length - 1] !== cap) widths.push(cap)
+
+const variants = await Promise.all(
+  widths.map((width) => getImage({ src: original, width, format: 'webp', quality: 78 })),
+)
+const srcset = variants.map((v, i) => `${v.src} ${widths[i]}w`).join(', ')
+// Browsers that read srcset ignore this; it is the fallback for the rest.
+const fallback = variants[Math.max(0, widths.findLastIndex((w) => w <= 768))]
+---
+
+<img src={fallback.src} srcset={srcset} sizes={sizes} {...attrs} />

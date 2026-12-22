@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro'
 import { dieCast } from '../../data/manifesto'
 import SectionEyebrow from './SectionEyebrow.astro'
 ---
@@ -21,9 +22,10 @@ import SectionEyebrow from './SectionEyebrow.astro'
       <div class="lg:col-span-4 relative min-h-[320px] halftone-img border-b lg:border-b-0 lg:border-r border-[var(--rule)] reveal reveal-delay-1">
         <span class="crosshair-mark tl" aria-hidden="true">+</span>
         <span class="crosshair-mark br" aria-hidden="true">+</span>
-        <img
+        <Img
           src="/images/northof38.jpg"
           alt="Korean peninsula landscape north of the 38th parallel"
+          sizes="(min-width: 1024px) 32vw, 100vw"
           width="700"
           height="900"
           loading="lazy"
