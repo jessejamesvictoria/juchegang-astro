@@ -140,7 +140,7 @@ import {
             <div class="blueprint-grid grid-cols-2 md:grid-cols-4 reveal reveal-delay-2">
               {section.stats.map(stat => (
                 <div class="cell">
-                  <data value={stat.value} class="stat-num block text-[var(--ink)] text-2xl">{stat.value}</data>
+                  <data value={stat.value} class="stat-num stat-num-text block text-[var(--ink)]">{stat.value}</data>
                   <p class="font-mono-ui mt-2 text-[0.6rem]">{stat.label}</p>
                 </div>
               ))}
