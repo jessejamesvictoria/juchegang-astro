@@ -6,7 +6,7 @@ const pages = import.meta.glob('./*.astro')
 const EXCLUDED = new Set(['404'])
 
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.href ?? 'https://kim.han-minjok.org/').replace(/\/$/, '')
+  const base = (site?.href ?? 'https://kim.juche.org/').replace(/\/$/, '')
 
   const paths = Object.keys(pages)
     .map((file) => file.replace(/^\.\//, '').replace(/\.astro$/, ''))

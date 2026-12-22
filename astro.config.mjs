@@ -40,11 +40,10 @@ const google = fontProviders.google();
 // https://astro.build/config
 export default defineConfig({
   // The address every canonical link, Open Graph URL and sitemap entry is built
-  // from. It must be a domain that serves this site. kim.juche.org is attached
-  // to the Vercel project but still waits on its DNS verification record and
-  // answers 404, so this points at the domain that works. Switch it back to
-  // https://kim.juche.org once that domain loads.
-  site: 'https://kim.han-minjok.org',
+  // from. It must be a domain that serves this site. The site answers on both
+  // kim.juche.org and kim.han-minjok.org; this names the preferred one, so
+  // search engines treat the other as a copy of it.
+  site: 'https://kim.juche.org',
   integrations: [react()],
 
   // Fonts are downloaded at build time and served from this site: no request to
