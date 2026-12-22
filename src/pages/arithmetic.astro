@@ -24,7 +24,12 @@ import Footer from '../components/static/Footer.astro'
   <script src="https://cdn.jsdelivr.net/npm/chart.js" is:inline></script>
 
   <style is:global>
-    body {
+    /* "html body", not "body": this block and the site stylesheet both style
+       body, and which of the two comes later in the page is the build tool's
+       choice, not ours. The extra element in the selector makes this page's
+       rule win either way. Noto Sans KR is not loaded by the site, so in
+       practice this is the visitor's own sans-serif. */
+    html body {
       font-family: 'Noto Sans KR', sans-serif;
       background-color: #050505;
       color: #e4e4e7;

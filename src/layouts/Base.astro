@@ -1,5 +1,6 @@
 ---
-import { ViewTransitions } from 'astro:transitions'
+import { Font } from 'astro:assets'
+import { ClientRouter } from 'astro:transitions'
 import GoogleAnalytics from '../components/static/GoogleAnalytics.astro'
 import Analytics from '@vercel/analytics/astro'
 import '../styles/global.css'
@@ -34,7 +35,6 @@ const ogImageUrl = `${siteUrl}${ogImage}`
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <GoogleAnalytics />
-  <Analytics />
 
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0d1b2a" />
@@ -72,14 +72,23 @@ const ogImageUrl = `${siteUrl}${ogImage}`
   <meta name="twitter:image" content={ogImageUrl} />
   <meta name="twitter:image:alt" content="JucheGang - The die is cast" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&family=Noto+Serif+KR:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  {/* Fonts are configured in astro.config.mjs and served from this site.
+      Only the two that draw the first screen are preloaded. */}
+  <Font cssVariable="--font-source-sans" preload />
+  <Font cssVariable="--font-playfair" preload />
+  <Font cssVariable="--font-jetbrains" />
+  <Font cssVariable="--font-noto-serif-kr" />
 
   <title>{fullTitle}</title>
-  <ViewTransitions />
+  <ClientRouter />
 </head>
 <body>
+  {/* Vercel Analytics renders a <vercel-analytics> element. A custom element is
+      not allowed in <head>: the browser ends the head at that point and parses
+      everything after it as body, so keep this here. In the head it pushed the
+      description, canonical and Open Graph tags into the body, where search
+      engines ignore them. */}
+  <Analytics />
   <div class="noise-overlay" aria-hidden="true"></div>
   <slot />
 
