@@ -1,5 +1,5 @@
-> ## Live site: kim.han-minjok.org
-> **Address (22 December 2026):** the site is served at https://kim.han-minjok.org. `kim.juche.org` is attached to the Vercel project but answers 404 until its DNS verification record is added; `site` in `astro.config.mjs` points at the working domain until then.
+> ## Live site: kim.juche.org
+> **Address (22 December 2026):** the site is served at https://kim.juche.org, its preferred address (`site` in `astro.config.mjs`), and also at https://kim.han-minjok.org. Both domains are attached to the Vercel project `juchegang-astro` in the koreawins team; DNS for both is at Cloudflare.
 >
 > **Status (17 October 2026): live. Do not delete or archive this repository.** It is the source of https://kim.juche.org (주체강 · Strategic Intelligence: the home page, The Current, Arithmetic, Report 7394-K and the Support page). Vercel builds `main` to production, so every merge to `main` redeploys the site.
 >

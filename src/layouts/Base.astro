@@ -19,7 +19,7 @@ const {
   lang = 'en',
 } = Astro.props
 
-const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? 'https://kim.han-minjok.org'
+const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? 'https://kim.juche.org'
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href
 const fullTitle = `${title} | JucheGang`
 const ogImageUrl = `${siteUrl}${ogImage}`
