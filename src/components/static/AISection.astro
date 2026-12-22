@@ -23,14 +23,15 @@ const properties = [
           <span class="ko block">실사 자동화, 프랜차이즈 운영, 시민 인텔리전스. 인간의 판단을 대체하지 않고 네트워크를 조율합니다.</span>
         </p>
 
+        {/* dt and dd must be direct children of each .ai-property div for the
+            list to be read as term and description, so the row is laid out with
+            a grid on that div instead of an inner flex wrapper. */}
         <dl>
           {properties.map(prop => (
-            <div class="ai-property">
-              <div class="flex items-center justify-between gap-4 mb-1">
-                <dt class="font-mono-ui text-[var(--ink)] text-[0.6rem]">{prop.domain}</dt>
-                <dd><samp class="tag-hazard">{prop.role}</samp></dd>
-              </div>
-              <dd class="text-xs text-[var(--muted)]">{prop.desc}</dd>
+            <div class="ai-property grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
+              <dt class="font-mono-ui text-[var(--ink)] text-[0.6rem]">{prop.domain}</dt>
+              <dd class="justify-self-end"><samp class="tag-hazard">{prop.role}</samp></dd>
+              <dd class="col-span-2 text-xs text-[var(--muted)]">{prop.desc}</dd>
             </div>
           ))}
         </dl>

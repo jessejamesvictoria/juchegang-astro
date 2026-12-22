@@ -21,10 +21,10 @@
   --grid-line: rgba(212, 167, 74, 0.14);
   --rule: rgba(212, 167, 74, 0.22);
 
-  --font-macro: 'Playfair Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-ko: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
-  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-macro: var(--font-playfair);
+  --font-mono: var(--font-jetbrains);
+  --font-ko: var(--font-noto-serif-kr);
+  --font-body: var(--font-source-sans);
   --nav-h: 64px;
   --barcode-h: 28px;
   --header-h: var(--nav-h);
@@ -291,6 +291,18 @@ body {
   line-height: 0.82;
   font-variant-numeric: tabular-nums;
   transition: color var(--duration-mid) var(--ease-premium);
+}
+
+/* For stat cells that hold words or dates ("National Geographic map",
+   "Aug 10, 1945") instead of a single numeral. At .stat-num's display size
+   those overflowed their cell, were clipped mid-word and pushed the report
+   page wider than the screen. A utility class such as text-2xl cannot do this:
+   .stat-num is declared outside Tailwind's layers, so it always wins. */
+.stat-num.stat-num-text {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .stat-bleed {
